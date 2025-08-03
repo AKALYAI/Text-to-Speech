@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><i>Hostel Leave Form Generator</i></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #eb7e7e;
+    }
+    h2 {
+      text-align: center;
+      font-style: italic;
+    }
+    form, .output {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(84, 12, 12, 0.1);
+    }
+    input, textarea {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #0b0808;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .output {
+      white-space: pre-wrap;
+      background: #d93961;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2><i>Hostel Leave Form Generator</i></h2>
+
+<form id="leaveForm">
+  <label>Name:</label>
+  <input type="text" id="name" required>
+
+  <label>Roll Number:</label>
+  <input type="text" id="roll" required>
+
+  <label>Branch & Year:</label>
+  <input type="text" id="branch" required>
+
+  <label>Leave From:</label>
+  <input type="date" id="fromDate" required>
+
+  <label>Leave To:</label>
+  <input type="date" id="toDate" required>
+
+  <label>Reason for Leave:</label>
+  <textarea id="reason" rows="3" required></textarea>
+
+  <label>Guardian Contact Number:</label>
+  <input type="text" id="contact" required>
+
+  <button type="button" onclick="generateLeaveForm()">Generate Leave Form</button>
+</form>
+
+<div class="output" id="output"></div>
+
+<script>
+  function generateLeaveForm() {
+    const name = document.getElementById('name').value;
+    const roll = document.getElementById('roll').value;
+    const branch = document.getElementById('branch').value;
+    const from = document.getElementById('fromDate').value;
+    const to = document.getElementById('toDate').value;
+    const reason = document.getElementById('reason').value;
+    const contact = document.getElementById('contact').value;
+
+    const leaveText = `
+To,
+The Hostel Warden,
+[Your Hostel Name Here]
+
+Subject: Request for Leave
+
+Respected Sir/Madam,
+
+I, ${name}, studying in ${branch}, bearing Roll Number ${roll}, kindly request leave from ${from} to ${to} due to the following reason:
+
+"${reason}"
+
+I assure you that I will return to the hostel on time. My guardian can be contacted at: ${contact}.
+
+Kindly grant me leave for the mentioned period.
+
+Thanking you.
+
+Yours sincerely,
+${name}
+    `;
+
+    const output = document.getElementById("output");
+    output.innerText = leaveText.trim();
+    output.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
